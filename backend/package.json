@@ -1,0 +1,27 @@
+{
+  "name": "starlink-backend",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "nest start --watch",
+    "start:dev": "nest start --watch",
+    "build": "nest build",
+    "prisma": "prisma"
+  },
+  "dependencies": {
+    "@nestjs/common": "^10.0.0",
+    "@nestjs/core": "^10.0.0",
+    "@nestjs/jwt": "^10.0.0",
+    "@nestjs/passport": "^10.0.0",
+    "@nestjs/platform-express": "^10.4.20",
+    "@prisma/client": "^5.7.0",
+    "bcrypt": "^5.1.0",
+    "csv-stringify": "^6.3.0",
+    "express": "^5.2.1",
+    "passport": "^0.6.0",
+    "passport-jwt": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "prisma": "^5.7.0"
+  }
+}

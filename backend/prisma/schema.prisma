@@ -1,0 +1,36 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "sqlite"
+    url      = env("DATABASE_URL")
+}
+
+model User {
+    id       String @id @default(uuid())
+    name     String
+    email    String @unique
+    password String
+    role     String @default("admin")
+}
+
+model Client {
+    id        String     @id @default(uuid())
+    name      String
+    document  String
+    starlinks Starlink[]
+}
+
+model Starlink {
+    id          String   @id @default(uuid())
+    serial      String   @unique
+    status      String
+    latitude    Float
+    longitude   Float
+    responsible String
+    value       Float
+    clientId    String?
+    client      Client?  @relation(fields: [clientId], references: [id])
+    createdAt   DateTime @default(now())
+}
